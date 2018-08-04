@@ -4,9 +4,12 @@ The purpose is to create Linux audio best practices documentation, both for dist
 
 Initial list of topics:
 
-1. Kernel configuration.
-2. Kernel tuning.
-3. Userspace configuration.
+* Kernel configuration.
+ - Preemption model
+ - Ticker vs dynamic ticks
+ - High resolution timers
+* Kernel tuning.
+* Userspace configuration.
 
 
 
