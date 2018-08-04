@@ -8,8 +8,16 @@ Initial list of topics:
  - Preemption model
  - Ticker vs dynamic ticks
  - High resolution timers
+
 * Kernel tuning.
+
 * Userspace configuration.
-
-
+ - PAM rights
+  - rtprio
+  - memlock
+  - nofile
+ - /dev/cpu_dma_latency
+ - /dev/rtc
+ - /dev/hpet
+ - Access to audio devices
 
