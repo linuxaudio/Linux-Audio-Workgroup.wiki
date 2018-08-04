@@ -5,7 +5,8 @@ The purpose is to create Linux audio best practices documentation, both for dist
 Initial list of topics:
 
 * Kernel configuration (text from "make menuconfig" help)
- I'd suggest to reject PREEMPT_NONE, PREEMPT_VOLUNTARY & PREEMPT_RTB out of hand?
+ I'd suggest to reject PREEMPT_NONE, PREEMPT_VOLUNTARY & PREEMPT_RTB out of hand? Which leaves PREEMPT__LL & 
+ PREEMPT_RT_FULL up for discussion?
 
  - Preemption model
   - PREEMPT_NONE
