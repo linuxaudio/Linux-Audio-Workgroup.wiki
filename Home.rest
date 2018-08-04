@@ -1,0 +1,12 @@
+Welcome to the Linux Audio Workgroup - The LAW wiki!
+
+The purpose is to create Linux audio best practices documentation, both for distributions as well as for users.
+
+Initial list of topics:
+
+1. Kernel configuration
+2. Kernel tuning
+3. Userspace configuration.
+
+
+
