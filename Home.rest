@@ -6,6 +6,11 @@ Initial list of topics:
 
 * Kernel configuration
  - Preemption model
+  - PREEMPT_NONE
+  - PREEMPT_VOLUNTARY
+  - PREEMPT__LL
+  - PREEMPT_RTB
+  - PREEMPT_RT_FULL
  - Ticker vs dynamic ticks
  - High resolution timers
 
