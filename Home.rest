@@ -4,14 +4,14 @@ The purpose is to create Linux audio best practices documentation, both for dist
 
 Initial list of topics:
 
-* Kernel configuration.
+* Kernel configuration
  - Preemption model
  - Ticker vs dynamic ticks
  - High resolution timers
 
-* Kernel tuning.
+* Kernel tuning
 
-* Userspace configuration.
+* Userspace configuration
  - PAM rights
   - rtprio
   - memlock
@@ -21,3 +21,4 @@ Initial list of topics:
  - /dev/hpet
  - Access to audio devices
 
+* Topics to investigate
