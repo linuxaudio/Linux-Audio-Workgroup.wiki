@@ -1,4 +1,4 @@
-In 2009, Paul Davis gave an interesting talk at Linux Plumbers Conference in which he outlined a huge design flaw in the way we currently **still** do audio I/O in GNU/Linux. [1]_
+In 2009, Paul Davis gave an interesting talk at Linux Plumbers Conference in which he outlined a huge design flaw in the way we currently **still** do audio I/O in GNU/Linux in 2018. [1]_
 
 I believe we should take action and come up with a new design for Linux audio server API and a server daemon to provide access to sound devices using a true `Pull` model of architecture.
 
