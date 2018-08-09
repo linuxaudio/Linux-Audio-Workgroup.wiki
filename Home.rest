@@ -5,8 +5,8 @@ The purpose is to create Linux audio best practices documentation, both for dist
 Initial list of topics:
 
 * Kernel configuration (text from "make menuconfig" help)
- I'd suggest to reject PREEMPT_NONE, PREEMPT_VOLUNTARY & PREEMPT_RTB out of hand? Which leaves PREEMPT__LL & 
- PREEMPT_RT_FULL up for discussion?
+  
+   Author's note: I'd suggest to reject PREEMPT_NONE, PREEMPT_VOLUNTARY & PREEMPT_RTB out of hand? Which leaves PREEMPT__LL &  PREEMPT_RT_FULL up for discussion?
 
  - Preemption model
   - PREEMPT_NONE
@@ -39,6 +39,9 @@ Initial list of topics:
   - PREEMPT_RT_FULL
    All and everything.
 
+   Author's note: Adds preemptible softirqs, sleeping spinlocks, and a somewhat more preemptible RCU.  In other 
+   words, it's faster at scheduling threads than PREEMPT__LL.
+
  - Ticker vs dynamic ticks
  - High resolution timers
 
@@ -53,10 +56,10 @@ Initial list of topics:
  - /dev/rtc
  - /dev/hpet
  - Access to audio devices
+ - Priority of soundcard irq thread, rtirq/udev-rtirq
 
 * user space tooling
  - tuna
- - rtirq
  - cpupower
 
 * Topics to investigate
