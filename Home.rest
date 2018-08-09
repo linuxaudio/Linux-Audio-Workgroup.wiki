@@ -1,6 +1,6 @@
-Welcome to the Linux Audio Workgroup - The LAW wiki!
+Welcome to the LAW - Linux Audio Workgroup.
 
-The purpose is to create Linux audio best practices documentation, both for distributions as well as for users.
+The purpose is to create a best practices documentation for low latency audio on Linux.
 
 Initial list of topics:
 
