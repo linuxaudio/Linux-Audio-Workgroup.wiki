@@ -10,17 +10,19 @@ Paul also outlined a set of design goals which I quote here:
 
 List of wants:
 API explicitly handles:
-- Data format, including sample rate
-- Signal routing
-- Start/stop
-- Latency inquiries
-- Synchronization
-- Server handles device interaction
+
+* Data format, including sample rate
+* Signal routing
+* Start/stop
+* Latency inquiries
+* Synchronization
+* Server handles device interaction
 
 List of **don't** wants:
-- Services required to be in the kernel because the API requires it
-- Pretending that services are in the kernel when they are actually in user space (via user space FS)
-- Applications assuming that they can and should control hardware devices
-- Push-model at the lowest level
+
+* Services required to be in the kernel because the API requires it
+* Pretending that services are in the kernel when they are actually in user space (via user space FS)
+* Applications assuming that they can and should control hardware devices
+* Push-model at the lowest level
 
 [1] https://blog.linuxplumbersconf.org/2009/slides/Paul-Davis-lpc2009.pdf
