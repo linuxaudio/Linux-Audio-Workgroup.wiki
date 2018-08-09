@@ -2,7 +2,7 @@ In 2009, Paul Davis gave an interesting talk at Linux Plumbers Conference in whi
 
 I believe we should take action and come up with a new design for Linux audio server API and a server daemon to provide access to sound devices using a true `Pull` model of architecture.
 
-A Pull model is where the subsystem responsible for serving audio decides when to read and write to the actual sound hardware and how many bytes, rather than a Push model where the application decides all these things.  Obviously, a Pull model is **necessary** at the lowest level of audio subsystem because audio capture/playback has timing considerations as it is a real-time device.
+A Pull model is where the subsystem responsible for serving audio decides when to read and write to the actual sound hardware and how many bytes, rather than a Push model where the application decides all these things.  Obviously, a Pull model is **necessary** at the lowest level of audio subsystem because audio capture/playback has timing considerations as it is a real-time device.  That means deprecating OSS and part of ALSA.
  
 In particular, another major design flaw of ALSA is that the timing considerations are not exactly met, i.e. currently the positions of read and write pointers are estimated based on hardware interrupts which **can be asynchronous to the sample clock of the actual sound card!**, (eg in USB, FireWire and Network audio devices).  Paul's idea was to suggest a delay locked loop (DLL) to predict the position of these pointers instead of using interrupts.  That way we could get more accurate latency reporting and less audio dropouts/xruns.
 
