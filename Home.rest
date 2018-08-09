@@ -39,8 +39,10 @@ Initial list of topics:
   - PREEMPT_RT_FULL
    All and everything.
 
-   Author's note: Adds preemptible softirqs, sleeping spinlocks, and a somewhat more preemptible RCU.  In other 
-   words, it's faster at scheduling threads than PREEMPT__LL.
+   Author's note: Adds preemptible softirqs, sleeping spinlocks, and a more preemptible read-copy-update.  In 
+   other words, it's faster at scheduling threads than PREEMPT__LL.  The nvidia driver is broken for a long time 
+   with PREEMPT_RT_FULL and mandates an extra patch for the kernel.  The module installation script also needs a
+   patch to install. 
 
  - Ticker vs dynamic ticks
  - High resolution timers
