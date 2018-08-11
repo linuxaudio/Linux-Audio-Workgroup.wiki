@@ -27,8 +27,8 @@ List of **don't** wants:
 
 [1] https://blog.linuxplumbersconf.org/2009/slides/Paul-Davis-lpc2009.pdf
 
-Other notes
-===========
+Brainstorming notes (could be wrong)
+====================================
 
 * Interface between kernel <-> userspace must use float only sample format which means float in kernel, (but need a way to clip outside range [-1.0, 1.0] in kernel without using float ops) 
 
