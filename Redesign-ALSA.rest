@@ -30,15 +30,10 @@ List of **don't** wants:
 Other notes
 ===========
 
-* Interface between kernel <-> userspace must use float only sample format
-which means float in kernel, (but need a way to clip outside range [-1.0, 1.0] in kernel
-without using float ops) 
+* Interface between kernel <-> userspace must use float only sample format which means float in kernel, (but need a way to clip outside range [-1.0, 1.0] in kernel without using float ops) 
 
-* Delay locked loop (DLL) to predict read/write pointers should happen
-in the server daemon because float ops are required
+* Delay locked loop (DLL) to predict read/write pointers should happen in the server daemon because float ops are required
 
-* Each hardware sound device gets a unique identifier so routing rules
-can be stored per device (even if identical models are attached)
+* Each hardware sound device gets a unique identifier so routing rules can be stored per device (even if identical models are attached)
 
-* Support for aggregating sound devices and synchronizing sample clocks
-between cards if desired (choosing a master and slave(s))
+* Support for aggregating sound devices and synchronizing sample clocks between cards if desired (choosing a master and slave(s))
