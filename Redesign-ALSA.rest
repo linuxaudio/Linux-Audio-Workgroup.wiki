@@ -30,7 +30,7 @@ List of **don't** wants:
 
 Q/A with Paul 2018-08-12:
 =========================
-
+`
 (15:07:15) damo22: las: is the reason why we need to predict read/write pointers for the sound buffer because the sample clock can be a crystal oscillator and does not generate a software event to tell us when it ticked over?
 
 (15:12:15) las: damo22: no, almost the opposite
@@ -60,7 +60,7 @@ Q/A with Paul 2018-08-12:
 (15:21:15) las: damo22: this is because it is how ASIO is designed and described
 (15:21:39) las: damo22: but most interfaces actually only have a single circular buffer for playback and another for capture
 (15:22:01) las: damo22: once you realize this, you don't need to consider the IRQ to be so critical
-
+`
 
 Damo's Brainstorming notes (could be wrong)
 ===========================================
