@@ -26,6 +26,7 @@ List of **don't** wants:
 * Push-model at the lowest level
 
 [1] https://blog.linuxplumbersconf.org/2009/slides/Paul-Davis-lpc2009.pdf
+
 [2] https://kokkinizita.linuxaudio.org/papers/usingdll.pdf
 
 Q/A with Paul 2018-08-12:
