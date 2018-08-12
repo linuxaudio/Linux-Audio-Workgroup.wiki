@@ -27,8 +27,43 @@ List of **don't** wants:
 
 [1] https://blog.linuxplumbersconf.org/2009/slides/Paul-Davis-lpc2009.pdf
 
-Brainstorming notes (could be wrong)
-====================================
+
+Q/A with Paul 2018-08-12:
+=========================
+
+(15:07:15) damo22: las: is the reason why we need to predict read/write pointers for the sound buffer because the sample clock can be a crystal oscillator and does not generate a software event to tell us when it ticked over?
+
+(15:12:15) las: damo22: no, almost the opposite
+(15:12:25) damo22: omg
+(15:12:32) las: damo22: audio interfaces generate an interrupt periodically
+(15:12:52) las: damo22: for most devices, this is the only way you know the position of the read/write pointers
+(15:13:13) las: damo22: it's not very nice to only know these values at discrete times
+(15:13:37) las: damo22: so it's much nicer if we can say with (sub)sample accuracy where the pointers are at any given point in time
+(15:16:11) las: damo22: there are a few devices that allow you to determine the pointers' positions directly from the h/w, but this is rare
+(15:16:17) damo22: is this for latency inquiries?
+(15:16:25) las: damo22: it lets you do all kinds of things
+(15:16:39) las: damo22: (1) you can run different clients at different latencies
+(15:17:05) las: damo22: (2) you can theoretically get lower latency, because you can now write/read to/from the buffers "in between" interrupts
+(15:17:17) las: damo22: (2) is dependent on h/w design ....
+(15:17:38) las: damo22: in theory you could write just 8 samples ahead of the playback pointer
+(15:18:15) las: damo22: this requires DMA bus master access
+(15:18:32) las: damo22: the hardware should always be in control but ....
+(15:18:45) las: damo22: only in terms of defining how much can be read/written
+(15:18:58) las: damo22: driving everything from an IRQ is a limiting design
+
+(15:19:29) damo22: okay, so IRQ occurs at discrete times and does not give you exact measurement at the time you want
+
+(15:19:35) las: damo22: if you have a DLL to tell you how fast the pointers are moving then ... you can use a *different* IRQ (e.g. high res timers) to write/read at other times
+(15:19:50) las: damo22: the interrupt just becomes a source to keep "resyncing" the DLL
+(15:20:05) las: damo22: it doesn't have to define when you actually read or write because now you now precisely where the pointers are
+(15:21:04) las: damo22: note: a lot of people think about audio in terms of "double buffering", and the IRQ marks the "buffer switch"
+(15:21:15) las: damo22: this is because it is how ASIO is designed and described
+(15:21:39) las: damo22: but most interfaces actually only have a single circular buffer for playback and another for capture
+(15:22:01) las: damo22: once you realize this, you don't need to consider the IRQ to be so critical
+
+
+Damo's Brainstorming notes (could be wrong)
+===========================================
 
 * Interface between kernel <-> userspace must use float only sample format which means float in kernel, (but need a way to clip outside range [-1.0, 1.0] in kernel without using float ops) 
 
