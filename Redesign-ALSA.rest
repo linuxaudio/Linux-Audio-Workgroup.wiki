@@ -59,6 +59,12 @@ las: damo22: but most interfaces actually only have a single circular buffer for
 las: damo22: once you realize this, you don't need to consider the IRQ to be so critical
 ```
 
+Outstanding questions
+=====================
+
+Are there any sound devices that dont trigger an IRQ?  If so, which ones and how do you feed a DLL to predict pointers for these?
+
+
 Damo's Brainstorming notes (could be wrong)
 ===========================================
 
