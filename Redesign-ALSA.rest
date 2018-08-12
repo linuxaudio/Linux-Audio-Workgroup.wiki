@@ -31,8 +31,8 @@ List of **don't** wants:
 Q/A with Paul 2018-08-12:
 =========================
 
-::(15:07:15) damo22: las: is the reason why we need to predict read/write pointers for the sound buffer because the sample clock can be a crystal oscillator and does not generate a software event to tell us when it ticked over?
-
+:: 
+(15:07:15) damo22: las: is the reason why we need to predict read/write pointers for the sound buffer because the sample clock can be a crystal oscillator and does not generate a software event to tell us when it ticked over?
 (15:12:15) las: damo22: no, almost the opposite
 (15:12:25) damo22: omg
 (15:12:32) las: damo22: audio interfaces generate an interrupt periodically
@@ -50,9 +50,7 @@ Q/A with Paul 2018-08-12:
 (15:18:32) las: damo22: the hardware should always be in control but ....
 (15:18:45) las: damo22: only in terms of defining how much can be read/written
 (15:18:58) las: damo22: driving everything from an IRQ is a limiting design
-
 (15:19:29) damo22: okay, so IRQ occurs at discrete times and does not give you exact measurement at the time you want
-
 (15:19:35) las: damo22: if you have a DLL to tell you how fast the pointers are moving then ... you can use a *different* IRQ (e.g. high res timers) to write/read at other times
 (15:19:50) las: damo22: the interrupt just becomes a source to keep "resyncing" the DLL
 (15:20:05) las: damo22: it doesn't have to define when you actually read or write because now you now precisely where the pointers are
