@@ -43,7 +43,7 @@ Outstanding questions
 
 * How do you identify devices uniquely, such as identical USB sound cards?
 
-* How do you provide support for aggregating sound devices and synchronizing sample clocks between cards if desired? Perhaps this paper[3]_ could help?
+* How do you provide support for aggregating sound devices and synchronizing sample clocks between cards if desired? Perhaps this paper [3]_ could help?
 
 Brainstorming notes based on discussion
 =======================================
