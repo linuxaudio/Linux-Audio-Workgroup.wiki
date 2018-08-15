@@ -37,8 +37,10 @@ las: damo22: once you realize this, you don't need to consider the IRQ to be so 
 
 Outstanding questions
 =====================
-* How can the delay locked loop (DLL) to predict read/write pointers happen in kernel when float ops are required?
+* How can the DLL to predict read/write pointers happen in kernel when float ops are required?
 
+* What do you do for the DLL if your ISA has no high-res timer?
+ 
 * Should ALSA only provide float sample format to userspace?
 
 * How do you identify devices uniquely, such as identical USB sound cards?
