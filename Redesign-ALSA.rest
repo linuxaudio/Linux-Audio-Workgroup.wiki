@@ -4,7 +4,7 @@ I believe we should take action and come up with a new design for Linux audio se
 
 A Pull model is where the subsystem responsible for serving audio decides when to read and write to the actual sound hardware and how many bytes, rather than a Push model where the application trying to have sound decides all these things.  Obviously, a Pull model is **necessary** at the lowest level of audio subsystem because audio capture/playback has timing considerations as it is a real-time device.  That means deprecating OSS and part of ALSA.
  
-In particular, another major design flaw of ALSA is that the timing considerations are not exactly met, i.e. currently the positions of read and write pointers are only known at discrete times based on audio IRQs which **can be asynchronous to the sample clock of the actual sound card!**, (eg in USB, FireWire and Network audio devices).  Paul's idea was to suggest that audio IRQs become a source to resync a delay locked loop (DLL) to predict the position of these pointers instead of using the audio IRQs directly to determine when to read and write.  This would enable the user to run different audio clients at different latencies, and secondly enable theoretically lower latency, because you could now write/read the buffers "in between" audio IRQs.  If you have a DLL to tell you how fast the pointers are moving then you can use a **different** IRQ (e.g. high res timers) to write/read at other times.
+In particular, another major design flaw of ALSA is that the timing of I/O is too coarse, i.e. currently the positions of read and write pointers are only known up to a resolution of the time of the last audio IRQ.  Paul's idea was to suggest that audio IRQs become a source to resync a delay locked loop (DLL) to predict the position of these pointers instead of using the audio IRQs directly to determine when to read and write.  This would enable the user to run different audio clients at different latencies, and secondly enable theoretically lower latency, because you could now write/read the buffers "in between" audio IRQs.  If you have a DLL to tell you how fast the pointers are moving then you can use a **different** IRQ (e.g. high res timers) to write/read at other times.
 
 Paul also outlined a set of design goals which I quote here:
 
@@ -63,14 +63,9 @@ las: damo22: but most interfaces actually only have a single circular buffer for
 las: damo22: once you realize this, you don't need to consider the IRQ to be so critical
 ```
 
-Outstanding questions
-=====================
-
-Are there any sound devices that dont trigger an IRQ?  If so, which ones and how do you feed a DLL to predict pointers for these?
-
-
-Damo's Brainstorming notes (could be wrong)
-===========================================
+Brainstorming notes based on discussion
+=======================================
+* All sound devices seem to trigger interrupts so you can feed a DLL, but some might not have DMA.  This means you would need a 'safety buffer' for which you don't read or write earlier than.  If the hardware expects to get a whole buffer of contents and the protocol never allows to modify what the hardware got then the 'safety buffer' size in that case could correspond to the transfer block size for the device so you can never write closer than the chunk that will be transferred.  This may or may not correspond to the IRQ period.
 
 * Interface between kernel <-> userspace must use float only sample format which means float in kernel, (but need a way to clip outside range [-1.0, 1.0] in kernel without using float ops) 
 
