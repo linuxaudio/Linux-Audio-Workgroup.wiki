@@ -4,13 +4,6 @@ I believe we should take action and come up with a patchset for ALSA that fixes 
 
 The major design flaw of ALSA is that the timing of I/O is too coarse, i.e. currently the positions of read and write pointers are only known up to a resolution of the time of the last audio IRQ.  Paul's idea was to suggest that audio IRQs become a source to resync a delay locked loop (DLL [2]_) to predict the position of these pointers instead of using the audio IRQs directly to determine when to read and write.  This would enable the user to run different audio clients at different latencies, and secondly enable theoretically lower latency, because you could now write/read the buffers "in between" audio IRQs.  If you have a DLL to tell you how fast the pointers are moving then you can use a **different** IRQ (e.g. high res timers) to write/read at other times.
 
-[1] https://blog.linuxplumbersconf.org/2009/slides/Paul-Davis-lpc2009.pdf
-
-[2] https://kokkinizita.linuxaudio.org/papers/usingdll.pdf
-
-[3] http://lac.linuxaudio.org/2012/papers/23.pdf
-
-
 Q/A with Paul 2018-08-12:
 =========================
 damo22: las: is the reason why we need to predict read/write pointers for the sound buffer because the sample clock can be a crystal oscillator and does not generate a software event to tell us when it ticked over?
@@ -59,3 +52,9 @@ Brainstorming notes based on discussion
 Current summary of idea
 =======================
 In essence, using the timing of sound IRQs to feed a delay-locked loop to get a high precision estimate of the speed of movement of read/write pointers for the sound buffers, and using hi-res timers to write the sound buffers at the time you want, because you now know the buffer's exact position at any time. In addition, the sound buffers to be memory mapped into the daemon's address space so there are no kernel/user transitions, the daemon just makes sure that it reads ahead of where the kernel is writing, or vice-versa.
+
+[1] https://blog.linuxplumbersconf.org/2009/slides/Paul-Davis-lpc2009.pdf
+
+[2] https://kokkinizita.linuxaudio.org/papers/usingdll.pdf
+
+[3] http://lac.linuxaudio.org/2012/papers/23.pdf
