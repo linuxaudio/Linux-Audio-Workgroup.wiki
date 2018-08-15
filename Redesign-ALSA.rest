@@ -62,18 +62,16 @@ las: damo22: this is because it is how ASIO is designed and described
 las: damo22: but most interfaces actually only have a single circular buffer for playback and another for capture
 las: damo22: once you realize this, you don't need to consider the IRQ to be so critical
 ```
+Outstanding questions
+=====================
+* How can the delay locked loop (DLL) to predict read/write pointers happen in kernel when float ops are required?
+* Should ALSA only provide float sample format to userspace?
+* How do you identify devices uniquely, such as identical USB sound cards?
+* How do you provide support for aggregating sound devices and synchronizing sample clocks between cards if desired?
 
 Brainstorming notes based on discussion
 =======================================
 * All sound devices seem to trigger interrupts so you can feed a DLL, but some might not have DMA.  This means you would need a 'safety buffer' for which you don't read or write earlier than.  If the hardware expects to get a whole buffer of contents and the protocol never allows to modify what the hardware got then the 'safety buffer' size in that case could correspond to the transfer block size for the device so you can never write closer than the chunk that will be transferred.  This may or may not correspond to the IRQ period.
-
-* Interface between kernel <-> userspace must use float only sample format which means float in kernel, (but need a way to clip outside range [-1.0, 1.0] in kernel without using float ops) 
-
-* Delay locked loop (DLL) to predict read/write pointers should happen in the server daemon because float ops are required
-
-* Each hardware sound device gets a unique identifier so routing rules can be stored per device (even if identical models are attached)
-
-* Support for aggregating sound devices and synchronizing sample clocks between cards if desired (choosing a master and slave(s))
 
 Current summary of idea
 =======================
