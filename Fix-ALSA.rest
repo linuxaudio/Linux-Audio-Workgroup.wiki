@@ -51,6 +51,8 @@ Brainstorming notes based on discussion
 =======================================
 * All sound devices seem to trigger interrupts so you can feed a DLL, but some might not have DMA.  This means you would need a 'safety buffer' for which you don't read or write earlier than.  If the hardware expects to get a whole buffer of contents and the protocol never allows to modify what the hardware got then the 'safety buffer' size in that case could correspond to the transfer block size for the device so you can never write closer than the chunk that will be transferred.  This may or may not correspond to the IRQ period.
 
+* The size of the 'safety buffer' would need to be reported to userspace in all cases
+
 Current summary of idea
 =======================
 In essence, using the timing of sound IRQs to feed a delay-locked loop to get a high precision estimate of the speed of movement of read/write pointers for the sound buffers, and using hi-res timers to write the sound buffers at the time you want, because you now know the buffer's exact position at any time. In addition, the sound buffers to be memory mapped into the daemon's address space so there are no kernel/user transitions, the daemon just makes sure that it reads ahead of where the kernel is writing, or vice-versa.
