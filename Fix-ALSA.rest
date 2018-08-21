@@ -15,8 +15,7 @@ List of Flaws:
 
 0. Lack of a single unified audio API stack that is used by all applications
 
-1. Can't use different sound cards simultaneously as aggregated device with synced clock
-(different buffer sizes, different samplerates, port mismatches)
+1. Can't use different sound cards simultaneously as aggregated device with synced clock (different buffer sizes, different samplerates, port mismatches)
 
 2. Does not provide unique device IDs
 
