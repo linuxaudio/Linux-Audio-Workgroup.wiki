@@ -131,12 +131,6 @@ Details of timing considerations:
 
 5. What should go in the kernel and what should go in userspace
 
-
-Thanks for reading, and welcome discussion,
-
-Damien Zammit
-
-
 [1] https://blog.linuxplumbersconf.org/2009/slides/Paul-Davis-lpc2009.pdf
 
 [2] https://kokkinizita.linuxaudio.org/papers/usingdll.pdf
