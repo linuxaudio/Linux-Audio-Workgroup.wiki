@@ -137,4 +137,4 @@ Details of timing considerations:
 
 [3] https://lists.linuxaudio.org/archives/linux-audio-dev/2018-August/037247.html
 
-[Comments welcome](https://github.com/linuxaudio/Linux-Audio-Workgroup/issues/1)
+Comments welcome here -> https://github.com/linuxaudio/Linux-Audio-Workgroup/issues/1
