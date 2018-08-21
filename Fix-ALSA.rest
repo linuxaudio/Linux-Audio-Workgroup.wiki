@@ -107,12 +107,12 @@ A further discussion of a complete solution to the audio problem may include:
 0. A plan to deprecate "device" based access API
 
 1. Formulating a server API that handles:
-	* Data format, including sample rate
-	* Signal routing
-	* Start/stop
-	* Latency inquiries
-	* Synchronization
-	* A server daemon handles device interaction
+  * Data format, including sample rate
+  * Signal routing
+  * Start/stop
+  * Latency inquiries
+  * Synchronization
+  * A server daemon handles device interaction
 
 Details of timing considerations:
 
@@ -122,11 +122,12 @@ Details of timing considerations:
 
 4. Kernel <-> userspace audio communication
 (e.g. an "audio framebuffer" interface instead of read()/write())
-  I:   Communicating audio data
-  II:  Communicating timing information
-  III: Communicating control flow
-	(e.g does the kernel schedule/wake user threads
-	or does userspace schedule everything using high-perf timers)
+
+  a. Communicating audio data
+
+  b. Communicating timing information
+
+  c. Communicating control flow (e.g does the kernel schedule/wake user threads or does userspace schedule everything using high-perf timers)
 
 5. What should go in the kernel and what should go in userspace
 
