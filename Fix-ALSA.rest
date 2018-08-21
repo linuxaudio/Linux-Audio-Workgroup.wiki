@@ -136,3 +136,5 @@ Details of timing considerations:
 [2] https://kokkinizita.linuxaudio.org/papers/usingdll.pdf
 
 [3] https://lists.linuxaudio.org/archives/linux-audio-dev/2018-August/037247.html
+
+[Comments welcome](https://github.com/linuxaudio/Linux-Audio-Workgroup/issues/1)
