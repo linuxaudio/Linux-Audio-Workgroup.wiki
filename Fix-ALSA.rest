@@ -17,13 +17,15 @@ List of Flaws:
 
 1. Can't use different sound cards simultaneously as aggregated device with synced clock (different buffer sizes, different samplerates, port mismatches)
 
-2. Does not provide unique device IDs
+2. Two applications can't access sound at different latencies simultaneously on the same card
+ 
+3. Does not provide unique device IDs
 
-3. Does not provide port names
+4. Does not provide port names
 
-4. Allows applications to have direct hardware access and use a push model at lowest level
+5. Allows applications to have direct hardware access and use a push model at lowest level
 
-5. Timing of I/O too coarse, buffer positions only reported up to last audio IRQ
+6. Timing of I/O too coarse, buffer positions only reported up to last audio IRQ
  
 Why do audio apps expect to get direct access to the device? We don't do this for video.
 The "device" oriented approach that ALSA uses needs to be deprecated and made
@@ -121,11 +123,11 @@ Details of timing considerations:
 
 4. Kernel <-> userspace audio communication (e.g. an "audio framebuffer" interface instead of read()/write())
 
-  a. Communicating audio data
+* Communicating audio data
 
-  b. Communicating timing information
+* Communicating timing information
 
-  c. Communicating control flow (e.g does the kernel schedule/wake user threads or does userspace schedule everything using high-perf timers)
+* Communicating control flow (e.g does the kernel schedule/wake user threads or does userspace schedule everything using high-perf timers)
 
 5. What should go in the kernel and what should go in userspace
 
