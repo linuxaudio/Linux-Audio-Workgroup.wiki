@@ -119,8 +119,7 @@ Details of timing considerations:
 
 3. Communication of the latency/buffering sizes to userspace
 
-4. Kernel <-> userspace audio communication
-(e.g. an "audio framebuffer" interface instead of read()/write())
+4. Kernel <-> userspace audio communication (e.g. an "audio framebuffer" interface instead of read()/write())
 
   a. Communicating audio data
 
