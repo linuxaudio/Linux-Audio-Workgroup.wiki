@@ -1,64 +1,134 @@
-In 2009, Paul Davis gave an interesting talk at Linux Plumbers Conference in which he outlined a huge design flaw in the way we currently **still** do audio I/O in GNU/Linux in 2018. [1]_
+I wish to raise a discussion about taking ALSA to the next level:
 
-I believe we should take action and come up with a patchset for ALSA that fixes the major design flaw.
+In 2009, Paul Davis gave an interesting talk at Linux Plumbers Conference
+in which he outlined a number of design flaws in the way we currently *still*
+do audio I/O in GNU/Linux in 2018. [1]
 
-The major design flaw of ALSA is that the timing of I/O is too coarse, i.e. currently the positions of read and write pointers are only known up to a resolution of the time of the last audio IRQ.  Paul's idea was to suggest that audio IRQs become a source to resync a delay locked loop (DLL [2]_) to predict the position of these pointers instead of using the audio IRQs directly to determine when to read and write.  This would enable the user to run different audio clients at different latencies, and secondly enable theoretically lower latency, because you could now write/read the buffers "in between" audio IRQs.  If you have a DLL to tell you how fast the pointers are moving then you can use a **different** IRQ (e.g. high res timers) to write/read at other times.
+I believe we should take action and come up with a patchset for ALSA that
+fixes these flaws:
 
-Q/A with Paul 2018-08-12:
-=========================
-damo22: las: is the reason why we need to predict read/write pointers for the sound buffer because the sample clock can be a crystal oscillator and does not generate a software event to tell us when it ticked over?
-```
-las: damo22: no, almost the opposite
-damo22: omg
-las: damo22: audio interfaces generate an interrupt periodically
-las: damo22: for most devices, this is the only way you know the position of the read/write pointers
-las: damo22: it's not very nice to only know these values at discrete times
-las: damo22: so it's much nicer if we can say with (sub)sample accuracy where the pointers are at any given point in time
-las: damo22: there are a few devices that allow you to determine the pointers' positions directly from the h/w, but this is rare
-damo22: is this for latency inquiries?
-las: damo22: it lets you do all kinds of things
-las: damo22: (1) you can run different clients at different latencies
-las: damo22: (2) you can theoretically get lower latency, because you can now write/read to/from the buffers "in between" interrupts
-las: damo22: (2) is dependent on h/w design ....
-las: damo22: in theory you could write just 8 samples ahead of the playback pointer
-las: damo22: this requires DMA bus master access
-las: damo22: the hardware should always be in control but ....
-las: damo22: only in terms of defining how much can be read/written
-las: damo22: driving everything from an IRQ is a limiting design
-damo22: okay, so IRQ occurs at discrete times and does not give you exact measurement at the time you want
-las: damo22: if you have a DLL to tell you how fast the pointers are moving then ... you can use a *different* IRQ (e.g. high res timers) to write/read at other times
-las: damo22: the interrupt just becomes a source to keep "resyncing" the DLL
-las: damo22: it doesn't have to define when you actually read or write because now you now precisely where the pointers are
-las: damo22: note: a lot of people think about audio in terms of "double buffering", and the IRQ marks the "buffer switch"
-las: damo22: this is because it is how ASIO is designed and described
-las: damo22: but most interfaces actually only have a single circular buffer for playback and another for capture
-las: damo22: once you realize this, you don't need to consider the IRQ to be so critical
-```
+	The #1 thing thing that causes issues with audio on Linux today is the lack of
+	a single unified audio API stack that is used by all applications. --Paul Davis
 
-Outstanding questions
-=====================
-* How can the DLL to predict read/write pointers happen in kernel when float ops are required?
+List of Flaws:
+==============
 
-* What do you do for the DLL if your ISA has no high-res timer?
+0) Lack of a single unified audio API stack that is used by all applications
+1) Can't use different sound cards simultaneously as aggregated device with synced clock
+(different buffer sizes, different samplerates, port mismatches)
+2) Does not provide unique device IDs
+3) Does not provide port names
+4) Allows applications to have direct hardware access and use a push model at lowest level
+5) Timing of I/O too coarse, buffer positions only reported up to last audio IRQ
  
-* Should ALSA only provide float sample format to userspace?
+Why do audio apps expect to get direct access to the device? We don't do this for video.
+The "device" oriented approach that ALSA uses needs to be deprecated and made
+less visible, and applications should use a more "service" oriented API.
+Both JACK and CoreAudio provide examples of this. 
 
-* How do you identify devices uniquely, such as identical USB sound cards?
+One may argue that PulseAudio proves that you can catch and redirect the use of ALSA
+and force it into a "service" oriented model.  But there are aspects of ALSA that still
+make this a broken approach:  Robin Gareus commented recently on LAD [3] that
+there are a number of problems that cannot be overcome by using ALSA.
+For example, many users complain that "I can't use my many USB mics with Ardour";
+"My MIDI devices are garbled"; ALSA does not provide port-names.
+You can't use the same device in different configurations (aggregates) by different
+applications at the same time, with potentially different samplerates and
+buffersizes for each application.  CoreAudio on macOS can handle all this, why can't we
+get this stuff right?
 
-* How do you provide support for aggregating sound devices and synchronizing sample clocks between cards if desired? Perhaps this paper [3]_ could help?
+Ok, so PulseAudio has a "service" based audio API, why can't it make this all happen?
+Because it's not a "Pull" model at the lowest level, it uses a "Push" model!
 
-Brainstorming notes based on discussion
-=======================================
-* All sound devices seem to trigger interrupts so you can feed a DLL, but some might not have DMA.  This means you would need a 'safety buffer' for which you don't read or write earlier than.  If the hardware expects to get a whole buffer of contents and the protocol never allows to modify what the hardware got then the 'safety buffer' size in that case could correspond to the transfer block size for the device so you can never write closer than the chunk that will be transferred.  This may or may not correspond to the IRQ period.
+A Pull model is where the subsystem responsible for serving audio decides when
+to read and write to the actual sound hardware and how many bytes, rather than a
+Push model where the application trying to have sound decides all these things.
+Obviously, a Pull model is **necessary** at the lowest level of audio subsystem
+because audio capture/playback has timing considerations as it is a real-time device.
+That means deprecating OSS and the part of ALSA that gives users raw device access,
+and providing a new unified server API from the kernel that can be used by
+a userspace daemon to serve audio.
 
-* The size of the 'safety buffer' would need to be reported to userspace in all cases
+Timing
+======
 
-Current summary of idea
-=======================
-In essence, using the timing of sound IRQs to feed a delay-locked loop to get a high precision estimate of the speed of movement of read/write pointers for the sound buffers, and using hi-res timers to write the sound buffers at the time you want, because you now know the buffer's exact position at any time. In addition, the sound buffers to be memory mapped into the daemon's address space so there are no kernel/user transitions, the daemon just makes sure that it reads ahead of where the kernel is writing, or vice-versa.
+We need to ensure that a new unified server API meets everyone's needs,
+from ultra low-latency pro-audio users, to users who just want to hear
+their notifications ding once in a while and not waste much battery.
+
+If we're to fix this properly, another design flaw of ALSA is that the
+timing of I/O is too coarse, i.e. currently the positions of read and write pointers
+are only known up to a resolution of the time of the last audio IRQ.
+There can be clean observations of timing of sound buffer positions in the kernel
+(rather than in userspace) and we would like access to them.
+
+Loosely speaking, in the Linux kernel - currently an audio sound device or
+sound card is considered as a device that streams audio samples.  But we need to
+remember that it should also stream a set of timing data, that is, the positions
+of the buffer pointers at given times; instead of assuming that the system clock
+is always in sync with the delivery of samples.  This is partly because the
+audio master clock is not 100% in sync with the system clock and also because 
+the kernel may not deliver samples exactly when you expect it to.
+
+Paul Davis came up with a solution and spoke about this many years ago:
+
+His idea was to suggest that audio IRQs become a source to resync a
+delay locked loop (DLL [2]) to predict the position of sound buffer pointers
+instead of using audio IRQs directly to determine when to read and write.
+This would enable the user to run different audio clients at different latencies
+and secondly enable theoretically lower latency, because you could now write/read
+the buffers "in between" audio IRQs.  If you have a DLL to tell you how fast
+the pointers are moving then you can use a *different* IRQ (e.g. high-res timers)
+to write/read at other times.  This is dependent on hardware design.
+In theory you could write just 8 samples ahead of the playback pointer, which would
+require DMA bus master access.  But Paul says that driving everything from an IRQ
+is a limiting design.
+
+All sound devices seem to trigger interrupts so you can feed a DLL to recover
+the timing of buffer positions, but some devices might not have DMA.
+This means you would need to simulate DMA by using a 'safety buffer' for which
+you don't read or write earlier than.  If the hardware expects to get a
+whole buffer of contents and the protocol never allows to modify what the hardware got,
+then the 'safety buffer' size in that case could correspond to the transfer block size
+for the device.  This way you can never write closer than the chunk that will be
+transferred.  This may or may not correspond to the IRQ period.
+The size of the 'safety buffer' would need to be reported to userspace in all cases.
+The sound hardware itself could be hardcoded to run at its lowest latency
+setting, perhaps.
+
+
+A further discussion of a complete solution to the audio problem may include:
+
+0) A plan to deprecate "device" based access API
+1) Formulating a server API that handles:
+	* Data format, including sample rate
+	* Signal routing
+	* Start/stop
+	* Latency inquiries
+	* Synchronization
+	* A server daemon handles device interaction
+
+Details of timing considerations:
+
+2) Capture and communication of best-possible timestamps of sound buffer positions
+3) Communication of the latency/buffering sizes to userspace
+4) Kernel <-> userspace audio communication
+(e.g. an "audio framebuffer" interface instead of read()/write())
+  I:   Communicating audio data
+  II:  Communicating timing information
+  III: Communicating control flow
+	(e.g does the kernel schedule/wake user threads
+	or does userspace schedule everything using high-perf timers)
+5) What should go in the kernel and what should go in userspace
+
+
+Thanks for reading, and welcome discussion,
+
+Damien Zammit
+
 
 [1] https://blog.linuxplumbersconf.org/2009/slides/Paul-Davis-lpc2009.pdf
 
 [2] https://kokkinizita.linuxaudio.org/papers/usingdll.pdf
 
-[3] http://lac.linuxaudio.org/2012/papers/23.pdf
+[3] https://lists.linuxaudio.org/archives/linux-audio-dev/2018-August/037247.html
