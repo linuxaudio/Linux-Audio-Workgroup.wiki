@@ -1,6 +1,6 @@
 * Kernel configuration (text from "make menuconfig" help)
   
-   Author's note: I'd suggest to reject PREEMPT_NONE, PREEMPT_VOLUNTARY & PREEMPT_RTB out of hand? Which leaves PREEMPT__LL &  PREEMPT_RT_FULL up for discussion?
+   Author's note: I'd suggest to reject PREEMPT_NONE, PREEMPT_VOLUNTARY & PREEMPT_RTB out of hand? Which leaves PREEMPT__LL, PREEMPT_RT_FULL & DEADLINE up for discussion?
 
  - Preemption model
   - PREEMPT_NONE
@@ -36,7 +36,9 @@
    Author's note: Adds preemptible softirqs, sleeping spinlocks, and a more preemptible read-copy-update.  In 
    other words, it's faster at scheduling threads than PREEMPT__LL.  The nvidia driver is broken for a long time 
    with PREEMPT_RT_FULL and mandates an extra patch for the kernel.  The module installation script also needs a
-   patch to install. 
+   patch to install.
+
+  - DEADLINE
 
  - Ticker vs dynamic ticks
  - High resolution timers
