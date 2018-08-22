@@ -25,7 +25,7 @@ List of Flaws:
 
 5. System currently allows applications to have direct hardware access and use a push model at the lowest level (should not do this).
 
-6. Timing of I/O too coarse, buffer positions only known at resolution of last audio IRQ (improved timing information would assist in implementation of device aggregation)
+6. Timing of I/O too coarse, buffer positions only known at resolution of last audio IRQ (improved timing information would assist in implementation of device aggregation, and support for different latencies for different clients)
 
 Why do audio apps expect to get direct access to the device? We don't do this for video.
 The "device" oriented approach that ALSA uses needs to be deprecated and made
