@@ -17,16 +17,16 @@ List of Flaws:
 
 1. Can't use different sound cards simultaneously as aggregated device with synced clock (different buffer sizes, different samplerates, port mismatches)
 
-2. Two applications can't access sound at different latencies simultaneously on the same card
+2. No support for multiple buffer queue lengths with different quality of service behavior on the same card (we should support low-latency near real-time and high-latency clients to connect simultaneously)
  
 3. Does not provide unique device IDs
 
 4. Does not provide port names
 
-5. Allows applications to have direct hardware access and use a push model at lowest level
+5. System currently allows applications to have direct hardware access and use a push model at the lowest level (should not do this).
 
-6. Timing of I/O too coarse, buffer positions only reported up to last audio IRQ
- 
+6. Timing of I/O too coarse, buffer positions only known at resolution of last audio IRQ (improved timing information would assist in implementation of device aggregation)
+
 Why do audio apps expect to get direct access to the device? We don't do this for video.
 The "device" oriented approach that ALSA uses needs to be deprecated and made
 less visible, and applications should use a more "service" oriented API.
@@ -62,8 +62,9 @@ We need to ensure that a new unified server API meets everyone's needs,
 from ultra low-latency pro-audio users, to users who just want to hear
 their notifications ding once in a while and not waste much battery.
 
-If we're to fix this properly, another design flaw of ALSA is that the
-timing of I/O is too coarse, i.e. currently the positions of read and write pointers
+If we're to fix this properly, we need to get the timing of buffer positions right.
+Another design flaw of ALSA is that the timing of I/O is too coarsely measured,
+i.e. currently the positions of read and write pointers
 are only known up to a resolution of the time of the last audio IRQ.
 There can be clean observations of timing of sound buffer positions in the kernel
 (rather than in userspace) and we would like access to them.
