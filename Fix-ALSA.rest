@@ -64,10 +64,13 @@ their notifications ding once in a while and not waste much battery.
 
 If we're to fix this properly, we need to get the timing of buffer positions right.
 Another design flaw of ALSA is that the timing of I/O is too coarsely measured,
-i.e. currently the positions of read and write pointers
-are only known up to a resolution of the time of the last audio IRQ.
-There can be clean observations of timing of sound buffer positions in the kernel
-(rather than in userspace) and we would like access to them.
+i.e. currently the positions of read and write pointers are only known up to a resolution 
+of the time of the last audio IRQ, and the arrival of the IRQ drives the transfer process.
+Alternatively, there can be clean observations of timing of sound buffer positions in the kernel
+and we could get access to them.  Using these [buffer position, system time]
+pairs, we could recover a higher resolution estimate of the buffer position at any time,
+thus being able to requeue audio samples using DMA to adjust for jitter and desired latency 
+of the client, up to some hardware limit. 
 
 Loosely speaking, in the Linux kernel - currently an audio sound device or
 sound card is considered as a device that streams audio samples.  But we need to
