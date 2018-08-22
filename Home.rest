@@ -5,4 +5,5 @@ The purpose is to create a best practices documentation for low latency audio on
 Initial list of topics:
 
 Fix ALSA
-Recommended kernel configuration and tuning
+
+Recommended system configuration and tuning
