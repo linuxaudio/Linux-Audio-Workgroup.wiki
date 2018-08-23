@@ -30,7 +30,7 @@ Common unique user complaints / associated technical flaw:
 
 
 5. User: "Why do I need to open a low-level hardware device myself when I want to write a simple audio application?"
-**Flaw: The way ALSA is structured, it currently encourages applications to control hardware directly and use a push model at the lowest level (should be deprecated).**
+**Flaw: The way ALSA is structured, it currently encourages applications to control hardware directly and use a push model at the lowest level (this part should be deprecated).**
 
 
 6. User: "Why can't I get decent audio latency without using a RT-patched kernel and fiddling with IRQ scheduling?"
