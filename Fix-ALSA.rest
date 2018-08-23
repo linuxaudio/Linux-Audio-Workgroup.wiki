@@ -14,32 +14,26 @@ Common unique user complaints / associated technical flaw:
 ==========================================================
 
 1. User: "Why can't I use different sound cards simultaneously as an aggregated device with synced clocks?"
-
 Flaw: ALSA does not support asynchronous sample rate conversion to align two or more sound cards' clocks.
 
 
 2. User: "Why can't I run a low-latency audio program like Ardour and something with higher latency like my desktop notification sounds simultaneously to share the same sound card?"
-
 Flaw: ALSA has no support for multiple buffer queue lengths with different quality of service behavior on the same card
 
 
 3. User: "How come when I reboot, my two sound cards swap IDs and I have to reconfigure my sound set up?"
-
 Flaw: ALSA does not provide unique device IDs.
 
 
 4. User: "Why can't I easily map my sound ports to different channels?"
-
 Flaw: ALSA does not provide port names.
 
 
 5. User: "Why do I need to open a low-level hardware device myself when I want to write a simple audio application?"
-
 Flaw: The way ALSA is structured, it currently encourages applications to control hardware directly and use a push model at the lowest level (should be deprecated).
 
 
 6. User: "Why can't I get decent audio latency without using a RT-patched kernel and fiddling with IRQ scheduling?"
-
 Flaw: Timing of I/O too coarse, buffer positions only known at resolution of last audio IRQ, and transfer of samples to/from device is driven directly by arrival of audio IRQ.
 
 
