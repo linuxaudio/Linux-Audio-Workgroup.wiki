@@ -36,7 +36,9 @@ Common unique user complaints / associated technical flaw:
 6. User: "Why can't I get decent audio latency without using a RT-patched kernel and fiddling with IRQ scheduling?"
 **Flaw: Timing of I/O too coarse, buffer positions only known at resolution of last audio IRQ, and transfer of samples to/from device is driven directly by arrival of audio IRQ.**
 
-7. User: "I have two (or more) of the same device. They show up in seemingly random order." and "I want to temporarily un/reconnect devices without loosing the mapping (audio+midi ports)."  **FLAW: ALSA does not provide reliable unique device IDs**
+
+7. User: "I have two (or more) of the same device. They show up in seemingly random order." and "I want to temporarily dis/reconnect devices without loosing the mapping (audio+midi ports)."  **FLAW: ALSA does not provide reliable unique device IDs.**
+
 
 Discussion
 ==========
